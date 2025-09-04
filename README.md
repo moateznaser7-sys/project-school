@@ -157,3 +157,4 @@ python manage.py runserver
 
 هذا المشروع مرخص تحت رخصة MIT - راجع ملف LICENSE للتفاصيل.
 
+"# project-school" 

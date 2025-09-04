@@ -1,0 +1,184 @@
+{% extends 'core/base.html' %}
+
+{% block title %}لوحة التحكم - المدير{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>
+                <i class="bi bi-gear text-danger me-2"></i>
+                مرحباً {{ user.first_name|default:user.username }}
+            </h2>
+            <span class="badge bg-danger fs-6">مدير النظام</span>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <i class="bi bi-people-fill mb-2" style="font-size: 2rem;"></i>
+                <h4>{{ total_users }}</h4>
+                <p class="mb-0">إجمالي المستخدمين</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center">
+                <i class="bi bi-person-fill mb-2" style="font-size: 2rem;"></i>
+                <h4>{{ total_students }}</h4>
+                <p class="mb-0">إجمالي الطلاب</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body text-center">
+                <i class="bi bi-person-workspace mb-2" style="font-size: 2rem;"></i>
+                <h4>{{ total_teachers }}</h4>
+                <p class="mb-0">إجمالي المعلمين</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body text-center">
+                <i class="bi bi-person-hearts mb-2" style="font-size: 2rem;"></i>
+                <h4>{{ total_parents }}</h4>
+                <p class="mb-0">إجمالي أولياء الأمور</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-secondary text-white">
+            <div class="card-body text-center">
+                <i class="bi bi-clipboard-data-fill mb-2" style="font-size: 2rem;"></i>
+                <h4>{{ total_grades }}</h4>
+                <p class="mb-0">إجمالي الدرجات</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-dark text-white">
+            <div class="card-body text-center">
+                <i class="bi bi-envelope-fill mb-2" style="font-size: 2rem;"></i>
+                <h4>{{ total_messages }}</h4>
+                <p class="mb-0">إجمالي الرسائل</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Recent Grades -->
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-clipboard-data me-2"></i>
+                    الدرجات الأخيرة
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if recent_grades %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>الطالب</th>
+                                    <th>المادة</th>
+                                    <th>الدرجة</th>
+                                    <th>التاريخ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for grade in recent_grades %}
+                                <tr>
+                                    <td>{{ grade.student.user.first_name }} {{ grade.student.user.last_name }}</td>
+                                    <td>{{ grade.subject.name }}</td>
+                                    <td>
+                                        <span class="badge 
+                                            {% if grade.score >= 90 %}bg-success
+                                            {% elif grade.score >= 80 %}bg-primary
+                                            {% elif grade.score >= 70 %}bg-warning
+                                            {% else %}bg-danger{% endif %}">
+                                            {{ grade.score }}
+                                        </span>
+                                    </td>
+                                    <td class="text-muted">{{ grade.date_recorded|date:"m/d" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="bi bi-clipboard-data text-muted" style="font-size: 2rem;"></i>
+                        <p class="text-muted mt-2">لا توجد درجات مسجلة</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-lightning-charge me-2"></i>
+                    إجراءات سريعة
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-2">
+                        <a href="{% url 'grades_list' %}" class="btn btn-outline-primary w-100">
+                            <i class="bi bi-clipboard-data me-2"></i>
+                            إدارة الدرجات
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <a href="{% url 'subjects_list' %}" class="btn btn-outline-success w-100">
+                            <i class="bi bi-book me-2"></i>
+                            إدارة المواد
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <a href="{% url 'classrooms_list' %}" class="btn btn-outline-info w-100">
+                            <i class="bi bi-building me-2"></i>
+                            إدارة الفصول
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <a href="{% url 'messages_list' %}" class="btn btn-outline-warning w-100">
+                            <i class="bi bi-envelope me-2"></i>
+                            إدارة الرسائل
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <a href="{% url 'notifications_list' %}" class="btn btn-outline-danger w-100">
+                            <i class="bi bi-bell me-2"></i>
+                            الإشعارات
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <a href="/admin/" class="btn btn-outline-dark w-100" target="_blank">
+                            <i class="bi bi-gear me-2"></i>
+                            لوحة الإدارة
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

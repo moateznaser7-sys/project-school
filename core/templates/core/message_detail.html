@@ -1,0 +1,44 @@
+{% extends 'core/base.html' %}
+
+{% block title %}تفاصيل الرسالة{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-envelope-open me-2"></i>
+                    تفاصيل الرسالة
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <p class="mb-1"><strong>الموضوع:</strong> {{ message.subject }}</p>
+                    <p class="mb-1"><strong>من:</strong> {{ message.sender.first_name|default:message.sender.username }}</p>
+                    <p class="mb-1"><strong>إلى:</strong> {{ message.receiver.first_name|default:message.receiver.username }}</p>
+                    <p class="mb-1"><strong>التاريخ:</strong> {{ message.timestamp|date:"Y/m/d H:i" }}</p>
+                    <p class="mb-0"><strong>الحالة:</strong> 
+                        {% if message.is_read %}
+                            <span class="badge bg-success">مقروءة</span>
+                        {% else %}
+                            <span class="badge bg-warning">غير مقروءة</span>
+                        {% endif %}
+                    </p>
+                </div>
+                <hr>
+                <div class="message-body">
+                    <p>{{ message.body|linebreaksbr }}</p>
+                </div>
+            </div>
+            <div class="card-footer text-end">
+                <a href="{% url 'messages_list' %}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-2"></i>
+                    العودة إلى الرسائل
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

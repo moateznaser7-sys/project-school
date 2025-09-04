@@ -1,0 +1,496 @@
+{% extends 'core/base.html' %}
+
+{% block title %}الصفحة الرئيسية - نظام مراقبة أولياء الأمور{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* تحسينات خاصة بالصفحة الرئيسية */
+    .hero-section {
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+        border-radius: 24px;
+        padding: 60px 40px;
+        text-align: center;
+        margin-bottom: 40px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(79, 70, 229, 0.05) 0%, transparent 70%);
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(180deg); }
+    }
+    
+    .hero-icon {
+        font-size: 5rem;
+        background: linear-gradient(135deg, #4F46E5 0%, #8B5CF6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 30px;
+        display: inline-block;
+        animation: pulse 2s infinite;
+    }
+    
+    .hero-title {
+        font-size: 3rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #1F2937 0%, #4F46E5 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 20px;
+        line-height: 1.2;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.25rem;
+        color: #6B7280;
+        margin-bottom: 40px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.6;
+    }
+    
+    .feature-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        padding: 40px 30px;
+        text-align: center;
+        height: 100%;
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #4F46E5 0%, #8B5CF6 100%);
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+    }
+    
+    .feature-card:hover::before {
+        transform: scaleX(1);
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(79, 70, 229, 0.15);
+        background: rgba(255, 255, 255, 0.95);
+    }
+    
+    .feature-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin: 0 auto 25px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .feature-icon.primary {
+        background: linear-gradient(135deg, #4F46E5 0%, #818CF8 100%);
+        color: white;
+    }
+    
+    .feature-icon.success {
+        background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+        color: white;
+    }
+    
+    .feature-icon.info {
+        background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+        color: white;
+    }
+    
+    .feature-icon.warning {
+        background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+        color: white;
+    }
+    
+    .feature-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1F2937;
+        margin-bottom: 15px;
+    }
+    
+    .feature-description {
+        color: #6B7280;
+        line-height: 1.6;
+        font-size: 1rem;
+    }
+    
+    .user-type-card {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 16px;
+        padding: 30px 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        height: 100%;
+    }
+    
+    .user-type-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary-color);
+        box-shadow: 0 15px 40px rgba(79, 70, 229, 0.1);
+    }
+    
+    .user-type-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin: 0 auto 20px;
+        color: white;
+    }
+    
+    .demo-section {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+        border-radius: 20px;
+        padding: 40px;
+        margin-top: 40px;
+        position: relative;
+    }
+    
+    .demo-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="50" cy="10" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="10" cy="90" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        opacity: 0.3;
+        pointer-events: none;
+    }
+    
+    .cta-button {
+        background: linear-gradient(135deg, #4F46E5 0%, #8B5CF6 100%);
+        border: none;
+        border-radius: 16px;
+        color: white;
+        font-weight: 600;
+        font-size: 1.1rem;
+        padding: 16px 32px;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 32px rgba(79, 70, 229, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .cta-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s;
+    }
+    
+    .cta-button:hover::before {
+        left: 100%;
+    }
+    
+    .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 48px rgba(79, 70, 229, 0.4);
+    }
+    
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+        }
+        
+        .hero-section {
+            padding: 40px 20px;
+        }
+        
+        .feature-card {
+            padding: 30px 20px;
+            margin-bottom: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+        </div>
+        <h1 class="hero-title">
+            نظام مراقبة أولياء الأمور
+        </h1>
+        <p class="hero-subtitle">
+            منصة شاملة ومتطورة لمتابعة الأداء الأكاديمي والتواصل الفعال بين المدرسة وأولياء الأمور
+            <br>
+            تجربة مستخدم استثنائية مع تصميم عصري وواجهات سهلة الاستخدام
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{% url 'login' %}" class="btn cta-button">
+                <i class="bi bi-box-arrow-in-right me-2"></i>
+                ابدأ رحلتك معنا
+            </a>
+            <a href="#features" class="btn btn-outline-primary btn-lg">
+                <i class="bi bi-info-circle me-2"></i>
+                اكتشف المزيد
+            </a>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div id="features" class="row g-4 mb-5">
+        <div class="col-12 text-center mb-4">
+            <h2 class="display-5 fw-bold text-primary mb-3">مميزات النظام</h2>
+            <p class="lead text-muted">تجربة تعليمية متكاملة تجمع بين التكنولوجيا والتعليم</p>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+                <div class="feature-icon primary">
+                    <i class="bi bi-clipboard-data"></i>
+                </div>
+                <h5 class="feature-title">متابعة الدرجات</h5>
+                <p class="feature-description">
+                    عرض درجات الطلاب في الوقت الفعلي مع تقارير تفصيلية وتحليلات متقدمة للأداء الأكاديمي
+                </p>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+                <div class="feature-icon success">
+                    <i class="bi bi-bell"></i>
+                </div>
+                <h5 class="feature-title">إشعارات ذكية</h5>
+                <p class="feature-description">
+                    تلقي إشعارات فورية ومخصصة عند إدخال درجات جديدة أو حدوث أي تحديثات مهمة
+                </p>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+                <div class="feature-icon info">
+                    <i class="bi bi-chat-dots"></i>
+                </div>
+                <h5 class="feature-title">التواصل المباشر</h5>
+                <p class="feature-description">
+                    نظام رسائل متطور وآمن للتواصل السريع والفعال بين المعلمين وأولياء الأمور
+                </p>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+                <div class="feature-icon warning">
+                    <i class="bi bi-graph-up"></i>
+                </div>
+                <h5 class="feature-title">تحليلات متقدمة</h5>
+                <p class="feature-description">
+                    رسوم بيانية وإحصائيات تفاعلية لمتابعة التقدم الأكاديمي وتحديد نقاط القوة والضعف
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Types Section -->
+    <div class="row mb-5">
+        <div class="col-12 text-center mb-4">
+            <h2 class="display-6 fw-bold text-primary mb-3">أنواع المستخدمين</h2>
+            <p class="lead text-muted">نظام شامل يخدم جميع أطراف العملية التعليمية</p>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="user-type-card">
+                <div class="user-type-icon" style="background: linear-gradient(135deg, #EC4899 0%, #F472B6 100%);">
+                    <i class="bi bi-person-hearts"></i>
+                </div>
+                <h6 class="fw-bold text-primary">أولياء الأمور</h6>
+                <p class="text-muted small mb-0">
+                    متابعة شاملة لدرجات الأطفال والتواصل المباشر مع المعلمين
+                </p>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="user-type-card">
+                <div class="user-type-icon" style="background: linear-gradient(135deg, #10B981 0%, #34D399 100%);">
+                    <i class="bi bi-person-workspace"></i>
+                </div>
+                <h6 class="fw-bold text-success">المعلمون</h6>
+                <p class="text-muted small mb-0">
+                    إدخال الدرجات وإرسال التقارير والتواصل مع أولياء الأمور
+                </p>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="user-type-card">
+                <div class="user-type-icon" style="background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);">
+                    <i class="bi bi-person"></i>
+                </div>
+                <h6 class="fw-bold text-info">الطلاب</h6>
+                <p class="text-muted small mb-0">
+                    عرض الدرجات الشخصية ومتابعة التقدم الأكاديمي
+                </p>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="user-type-card">
+                <div class="user-type-icon" style="background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);">
+                    <i class="bi bi-gear"></i>
+                </div>
+                <h6 class="fw-bold text-warning">الإدارة</h6>
+                <p class="text-muted small mb-0">
+                    إدارة شاملة للنظام والمستخدمين والبيانات
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo Credentials Section -->
+    <div class="demo-section">
+        <div class="row">
+            <div class="col-12 text-center mb-4">
+                <h3 class="fw-bold text-primary mb-3">
+                    <i class="bi bi-key me-2"></i>
+                    بيانات تجريبية للاختبار
+                </h3>
+                <p class="text-muted">استخدم البيانات التالية لتجربة النظام واستكشاف جميع الميزات</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="user-type-icon me-3" style="background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%); width: 50px; height: 50px;">
+                                <i class="bi bi-gear"></i>
+                            </div>
+                            <h5 class="fw-bold text-warning mb-0">المدير</h5>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <p class="mb-2"><strong>اسم المستخدم:</strong></p>
+                                <p class="text-primary fw-bold">admin</p>
+                            </div>
+                            <div class="col-6">
+                                <p class="mb-2"><strong>كلمة المرور:</strong></p>
+                                <p class="text-primary fw-bold">admin123</p>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-3">
+                        
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="user-type-icon me-3" style="background: linear-gradient(135deg, #10B981 0%, #34D399 100%); width: 50px; height: 50px;">
+                                <i class="bi bi-person-workspace"></i>
+                            </div>
+                            <h5 class="fw-bold text-success mb-0">المعلم</h5>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <p class="mb-2"><strong>اسم المستخدم:</strong></p>
+                                <p class="text-success fw-bold">teacher_math</p>
+                            </div>
+                            <div class="col-6">
+                                <p class="mb-2"><strong>كلمة المرور:</strong></p>
+                                <p class="text-success fw-bold">teacher123</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="user-type-icon me-3" style="background: linear-gradient(135deg, #EC4899 0%, #F472B6 100%); width: 50px; height: 50px;">
+                                <i class="bi bi-person-hearts"></i>
+                            </div>
+                            <h5 class="fw-bold" style="color: #EC4899;">ولي الأمر</h5>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <p class="mb-2"><strong>اسم المستخدم:</strong></p>
+                                <p class="fw-bold" style="color: #EC4899;">parent1</p>
+                            </div>
+                            <div class="col-6">
+                                <p class="mb-2"><strong>كلمة المرور:</strong></p>
+                                <p class="fw-bold" style="color: #EC4899;">parent123</p>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-3">
+                        
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="user-type-icon me-3" style="background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%); width: 50px; height: 50px;">
+                                <i class="bi bi-person"></i>
+                            </div>
+                            <h5 class="fw-bold text-info mb-0">الطالب</h5>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <p class="mb-2"><strong>اسم المستخدم:</strong></p>
+                                <p class="text-info fw-bold">student1</p>
+                            </div>
+                            <div class="col-6">
+                                <p class="mb-2"><strong>كلمة المرور:</strong></p>
+                                <p class="text-info fw-bold">student123</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{% url 'login' %}" class="btn cta-button">
+                <i class="bi bi-rocket-takeoff me-2"></i>
+                جرب النظام الآن
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
